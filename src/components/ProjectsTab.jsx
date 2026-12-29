@@ -32,7 +32,7 @@ export default function ProjectsTab({ onOpenTab }) {
   return (
     <section
       aria-labelledby="judul-tab-karya"
-      className="px-4 sm:px-8 py-8 sm:py-10 max-w-5xl mx-auto"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10"
     >
       {/* Editorial Header */}
       <div className="pb-6 border-b-2 border-[#1A1917] flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -50,9 +50,9 @@ export default function ProjectsTab({ onOpenTab }) {
             </em>
           </h1>
         </div>
-        <p className="font-sans text-sm text-[#57534A] max-w-md leading-relaxed">
-          Gabungan 5 proyek publik CV dan 2 studi kasus magang Diskominfo versi
-          NDA (disamarkan). Klik kartu untuk membuka tab studi kasus tersendiri.
+        <p className="font-sans text-sm text-[#57534A] max-w-lg leading-relaxed">
+          Kumpulan proyek pengembangan web, mobile, UI/UX, dan analisis sistem.
+          Klik kartu untuk membuka detail di tab baru.
         </p>
       </div>
 
@@ -71,6 +71,7 @@ export default function ProjectsTab({ onOpenTab }) {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveCategory(category.id)}
+                suppressHydrationWarning
                 className={`btn-tab ${isActive ? "btn-tab-active" : ""}`}
               >
                 <span>{category.label}</span>
@@ -87,7 +88,7 @@ export default function ProjectsTab({ onOpenTab }) {
         </p>
       </div>
 
-      {/* Project Grid or Empty State */}
+      {/* Responsive 1 / 2 / 3-Column Project Grid */}
       {filteredProjects.length === 0 ? (
         <div className="mt-8 archive-card p-8 text-center space-y-3">
           <p className="font-mono text-xs uppercase text-[#57534A]">
@@ -99,93 +100,173 @@ export default function ProjectsTab({ onOpenTab }) {
           <button
             type="button"
             onClick={() => setActiveCategory("semua")}
+            suppressHydrationWarning
             className="btn-mechanical btn-paper"
           >
             Tampilkan Semua Proyek
           </button>
         </div>
       ) : (
-        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.map((project, index) => (
-            <button
-              key={project.id}
-              type="button"
-              onClick={() => onOpenTab(`project:${project.id}`)}
-              aria-label={`Buka tab detail ${project.title}`}
-              className={`archive-card archive-card-interactive text-left flex flex-col justify-between overflow-hidden ${
-                activeCategory === "semua" && index === 0 ? "md:col-span-2" : ""
-              }`}
-            >
-              <div
-                className={`h-1.5 w-full ${
-                  ACCENT_BAR[project.accentKey] || ACCENT_BAR.cobalt
-                } border-b border-[#1A1917]`}
-                aria-hidden="true"
-              />
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {filteredProjects.map((project, index) => {
+            const isLeadFeatured = activeCategory === "semua" && index === 0;
+            return (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => onOpenTab(`project:${project.id}`)}
+                aria-label={`Buka tab detail ${project.title}`}
+                suppressHydrationWarning
+                className={`archive-card archive-card-interactive text-left flex flex-col justify-between overflow-hidden ${
+                  isLeadFeatured ? "md:col-span-2 xl:col-span-3" : ""
+                }`}
+              >
+                <div
+                  className={`h-1.5 w-full ${
+                    ACCENT_BAR[project.accentKey] || ACCENT_BAR.cobalt
+                  } border-b border-[#1A1917]`}
+                  aria-hidden="true"
+                />
 
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#1A1917]/20">
-                    <span className="font-mono text-[11px] font-semibold text-[#57534A]">
-                      {project.catalogNumber} · {project.context}
-                    </span>
-                    <div className="flex flex-wrap gap-1">
-                      {project.isNda && (
-                        <span className="px-2 py-0.5 bg-[#1A1917] text-[#FAF6EE] font-mono text-[10px] font-semibold">
-                          [NDA / Disamarkan]
+                {isLeadFeatured ? (
+                  /* 2-Side Wide Editorial Layout for Lead Featured Project */
+                  <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start flex-1">
+                    <div className="lg:col-span-7 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#1A1917]/20">
+                        <span className="font-mono text-[11px] font-semibold text-[#57534A]">
+                          {project.catalogNumber} · {project.context}
                         </span>
-                      )}
-                      {project.categories.map((cat) => (
-                        <span
-                          key={cat}
-                          className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[10px] font-semibold uppercase text-[#1A1917]"
-                        >
-                          {cat}
-                        </span>
-                      ))}
+                        <div className="flex flex-wrap gap-1">
+                          {project.isNda && (
+                            <span className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/60 font-mono text-[10px] font-medium text-[#57534A]">
+                              [Disamarkan / NDA]
+                            </span>
+                          )}
+                          {project.categories.map((cat) => (
+                            <span
+                              key={cat}
+                              className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[10px] font-semibold uppercase text-[#1A1917]"
+                            >
+                              {cat}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1917] leading-snug">
+                        {project.title}
+                      </h2>
+
+                      <p className="font-mono text-xs text-[#2A4E6C] font-medium">
+                        Peran: {project.role}
+                      </p>
+
+                      <p className="font-sans text-sm sm:text-[15px] text-[#57534A] leading-[1.7] max-w-2xl">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    <div className="lg:col-span-5 lg:border-l lg:border-[#1A1917]/25 lg:pl-7 flex flex-col justify-between h-full gap-4">
+                      <div className="space-y-2">
+                        <p className="font-mono text-[11px] font-semibold uppercase text-[#1A1917]">
+                          Sorotan Utama
+                        </p>
+                        <ul className="space-y-1.5 font-sans text-xs leading-relaxed text-[#57534A] list-disc pl-4">
+                          {project.highlights.slice(0, 2).map((hl) => (
+                            <li key={hl}>{hl}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="space-y-3 pt-3 border-t border-[#1A1917]/20">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tech.map((item) => (
+                            <span
+                              key={item}
+                              className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/75 font-mono text-[11px] text-[#1A1917]"
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#1A1917]">
+                          <span className="underline underline-offset-4">
+                            Buka Tab Studi Kasus
+                          </span>
+                          <span className="text-[#57534A]" aria-hidden="true">
+                            {project.url}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
+                ) : (
+                  /* Standard Card for Grid Items */
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#1A1917]/20">
+                        <span className="font-mono text-[11px] font-semibold text-[#57534A]">
+                          {project.catalogNumber} · {project.context}
+                        </span>
+                        <div className="flex flex-wrap gap-1">
+                          {project.isNda && (
+                            <span className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/60 font-mono text-[10px] font-medium text-[#57534A]">
+                              [Disamarkan / NDA]
+                            </span>
+                          )}
+                          {project.categories.map((cat) => (
+                            <span
+                              key={cat}
+                              className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[10px] font-semibold uppercase text-[#1A1917]"
+                            >
+                              {cat}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
 
-                  <h2 className="font-serif text-2xl font-semibold text-[#1A1917] leading-snug">
-                    {project.title}
-                  </h2>
+                      <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#1A1917] leading-snug">
+                        {project.title}
+                      </h2>
 
-                  <p className="font-mono text-xs text-[#2A4E6C] font-medium">
-                    Peran: {project.role}
-                  </p>
+                      <p className="font-mono text-xs text-[#2A4E6C] font-medium">
+                        Peran: {project.role}
+                      </p>
 
-                  <p className="font-sans text-sm text-[#57534A] leading-[1.68]">
-                    {project.summary}
-                  </p>
-                </div>
+                      <p className="font-sans text-sm text-[#57534A] leading-[1.68]">
+                        {project.summary}
+                      </p>
+                    </div>
 
-                <div className="space-y-3 pt-3 border-t border-[#1A1917]/20">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tech.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/75 font-mono text-[11px] text-[#1A1917]"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                    <div className="space-y-3 pt-3 border-t border-[#1A1917]/20">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.map((item) => (
+                          <span
+                            key={item}
+                            className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/75 font-mono text-[11px] text-[#1A1917]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#1A1917]">
+                        <span className="underline underline-offset-4">
+                          Buka Tab Studi Kasus
+                        </span>
+                        <span className="text-[#57534A]" aria-hidden="true">
+                          {project.url}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-
-                  <div className="flex items-center justify-between font-mono text-xs font-semibold text-[#1A1917]">
-                    <span className="underline underline-offset-4">
-                      Buka Tab Studi Kasus
-                    </span>
-                    <span className="text-[#57534A]" aria-hidden="true">
-                      {project.url}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </button>
-          ))}
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
     </section>
   );
 }
-

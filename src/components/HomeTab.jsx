@@ -48,7 +48,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
       if (hay.includes(q)) {
         results.push({
           key: `proj-${project.id}`,
-          kind: project.isNda ? "PROYEK · NDA" : "PROYEK",
+          kind: "PROYEK",
           title: project.shortTitle,
           meta: `${project.primaryCategory} · ${project.role}`,
           tabId: `project:${project.id}`,
@@ -58,6 +58,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
 
     for (const exp of EXPERIENCES) {
       const hay = [
+        exp.badge,
         exp.role,
         exp.organization,
         exp.period,
@@ -112,7 +113,8 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
   return (
     <div className="w-full">
       {/* Charcoal Sub-Header Strip */}
-      <div className="bg-[#1A1917] border-b-4 border-[#C44D2B] px-4 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#1A1917] border-b-4 border-[#C44D2B]">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => onOpenTab("home")}
@@ -199,23 +201,25 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
             </a>
           </div>
         </div>
+        </div>
       </div>
 
       {/* Terracotta Retro Duotone Search Engine & Poster Hero */}
       <section
         aria-labelledby="poster-hero-heading"
-        className="poster-terracotta relative px-4 sm:px-8 pt-7 sm:pt-9 pb-20 sm:pb-24"
+        className="poster-terracotta relative pt-7 sm:pt-9 pb-20 sm:pb-24"
       >
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div
-          className="hidden sm:flex items-center justify-between font-mono text-[11px] text-[#FAF6EE]/90 mb-5 max-w-4xl mx-auto"
+          className="hidden sm:flex items-center justify-between font-mono text-[11px] text-[#FAF6EE]/90 mb-5"
           aria-hidden="true"
         >
-          <span>PORTFOLIO SEARCH ENGINE · WEST BANDUNG, ID</span>
-          <span>ULBI D4-TI · DISKOMINFO JABAR INTERN [NDA SAFE]</span>
+          <span>PORTFOLIO SEARCH ENGINE · MUHAMMAD FERDY LEOZA</span>
+          <span>D4 TEKNIK INFORMATIKA ULBI · BANDUNG, ID</span>
         </div>
 
         {/* Central Portfolio Search Engine Bar + Quick Search Chips */}
-        <div className="max-w-2xl mx-auto relative z-20 mb-7 space-y-2.5">
+        <div className="max-w-3xl mx-auto relative z-20 mb-7 space-y-2.5">
           <label htmlFor="beranda-live-search" className="sr-only">
             Cari proyek, skill, atau pengalaman secara langsung
           </label>
@@ -277,7 +281,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
                   Tidak ada entri yang cocok dengan &quot;{searchQuery}&quot;. Coba{" "}
                   <strong>Next.js</strong>, <strong>Flutter</strong>,{" "}
                   <strong>SMKI</strong>, <strong>UCP</strong>, atau{" "}
-                  <strong>Diskominfo</strong>.
+                  <strong>Magang</strong>.
                 </div>
               ) : (
                 searchResults.map((item) => (
@@ -310,7 +314,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
         </div>
 
         {/* Bold Framed Poster Banner (HI, I'M FERDY!) */}
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="bg-[#C44D2B] border-[5px] border-[#1A1917] shadow-[7px_7px_0px_#1A1917] px-5 sm:px-10 py-6 sm:py-8 text-center">
             <h1
               id="poster-hero-heading"
@@ -327,7 +331,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
         {/* 10 Speed Dial Tiles Row */}
         <div
           aria-label="Pintasan Speed Dial"
-          className="max-w-5xl mx-auto mt-7 flex flex-wrap items-center justify-center gap-2.5"
+          className="w-full mt-7 grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5"
         >
           {SPEED_DIAL_TILES.map((tile) =>
             tile.actionType === "external" ? (
@@ -336,7 +340,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
                 href={tile.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="speed-dial-tile min-w-[74px] sm:min-w-[82px] min-h-[66px] px-2.5 py-2 flex flex-col items-center justify-center gap-1 text-center"
+                className="speed-dial-tile w-full min-h-[68px] px-2 py-2 flex flex-col items-center justify-center gap-1 text-center"
               >
                 <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 bg-[#ECE5D6] border border-[#1A1917] text-[#1A1917]">
                   {tile.shortCode}
@@ -351,7 +355,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
                 type="button"
                 onClick={() => handleSpeedDial(tile)}
                 suppressHydrationWarning
-                className="speed-dial-tile min-w-[74px] sm:min-w-[82px] min-h-[66px] px-2.5 py-2 flex flex-col items-center justify-center gap-1 text-center"
+                className="speed-dial-tile w-full min-h-[68px] px-2 py-2 flex flex-col items-center justify-center gap-1 text-center"
               >
                 <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 bg-[#ECE5D6] border border-[#1A1917] text-[#1A1917]">
                   {tile.shortCode}
@@ -362,6 +366,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
               </button>
             )
           )}
+        </div>
         </div>
 
         {/* Diagonal Slanted Divider Cutting Into Dark Charcoal Band */}
@@ -383,9 +388,9 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
       {/* Slanted Dark Charcoal Feed Section: ARSIP KARYA */}
       <section
         aria-labelledby="featured-works-heading"
-        className="poster-charcoal px-4 sm:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 text-[#FAF6EE]"
+        className="poster-charcoal pt-6 sm:pt-8 pb-12 sm:pb-16 text-[#FAF6EE]"
       >
-        <div className="max-w-5xl mx-auto">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center mb-9">
             <p className="font-mono text-xs text-[#E8E1D3] tracking-widest uppercase mb-2">
               FEED PORTOFOLIO · KLIK KARTU UNTUK MEMBUKA TAB STUDI KASUS
@@ -415,7 +420,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
           </div>
 
           {/* Featured Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {featuredProjects.map((project, index) => (
               <button
                 key={project.id}
@@ -434,8 +439,8 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
                     </span>
                     <div className="flex flex-wrap items-center gap-1.5">
                       {project.isNda && (
-                        <span className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[10px] font-semibold text-[#1A1917]">
-                          [NDA / Disamarkan]
+                        <span className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/60 font-mono text-[10px] font-medium text-[#57534A]">
+                          [Disamarkan / NDA]
                         </span>
                       )}
                       <span
@@ -504,7 +509,7 @@ export default function HomeTab({ onOpenTab, onCopyEmail }) {
 
           <div className="mt-9 pt-7 border-t border-[#FAF6EE]/20 flex flex-wrap items-center justify-between gap-4">
             <p className="font-mono text-xs text-[#E8E1D3]">
-              Total {PROJECTS.length} karya terdokumentasi (5 Proyek Publik CV + 2 Studi Kasus Magang Versi NDA).
+              Total {PROJECTS.length} proyek terdokumentasi lintas web, mobile, UI/UX, dan analisis sistem.
             </p>
             <div className="flex flex-wrap gap-2.5">
               <button

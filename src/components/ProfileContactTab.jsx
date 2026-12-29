@@ -96,9 +96,9 @@ export default function ProfileContactTab({ onCopyEmail, onPrintCv }) {
   };
 
   return (
-    <div className="px-4 sm:px-8 py-8 sm:py-10 max-w-5xl mx-auto space-y-10">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-10">
       {/* Profile Cover Plate */}
-      <section aria-labelledby="judul-profil-kontak" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <section aria-labelledby="judul-profil-kontak" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-8 space-y-5">
           <div className="pb-4 border-b-2 border-[#1A1917] flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -122,7 +122,7 @@ export default function ProfileContactTab({ onCopyEmail, onPrintCv }) {
             {PROFILE.headlineRole}
           </p>
 
-          <p className="font-sans text-[15px] leading-[1.72] text-[#1A1917]">
+          <p className="font-sans text-[15px] leading-[1.72] text-[#1A1917] max-w-3xl">
             {PROFILE.summary}
           </p>
 

@@ -14,13 +14,13 @@ const DIRECTORY_PAGES = [
     id: "karya",
     url: "ferdy://karya",
     title: "Arsip Karya (7 Proyek)",
-    desc: "Katalog proyek magang Diskominfo Jabar dan proyek CV dengan filter kategori.",
+    desc: "Kumpulan proyek pengembangan web, mobile, UI/UX, dan analisis sistem dengan filter kategori.",
   },
   {
     id: "pengalaman",
     url: "ferdy://pengalaman",
     title: "Pengalaman & Pendidikan",
-    desc: "Magang Diskominfo Provinsi Jawa Barat, HIMA TI ULBI, Panitia KI, dan ULBI (IPK 3.60).",
+    desc: "Riwayat magang, organisasi kampus di ULBI, kepanitiaan, dan pendidikan (IPK 3.60).",
   },
   {
     id: "profil",
@@ -45,7 +45,7 @@ export default function NewTabDirectory({ onOpenTab, onRunKeyword }) {
   return (
     <section
       aria-labelledby="judul-direktori-tab"
-      className="px-4 sm:px-8 py-8 sm:py-10 max-w-5xl mx-auto space-y-8"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-8"
     >
       <div className="pb-5 border-b-2 border-[#1A1917] space-y-1.5">
         <p className="font-mono text-xs font-semibold text-[#2A4E6C]">
@@ -58,7 +58,7 @@ export default function NewTabDirectory({ onOpenTab, onRunKeyword }) {
           Indeks Halaman &amp;{" "}
           <em className="italic font-medium text-[#B34222]">Studi Kasus</em>
         </h1>
-        <p className="font-sans text-sm text-[#57534A]">
+        <p className="font-sans text-sm text-[#57534A] max-w-2xl">
           Pilih halaman atau studi kasus di bawah ini untuk membukanya pada tab
           browser, atau ketik kata kunci langsung di Address Bar atas.
         </p>
@@ -69,7 +69,7 @@ export default function NewTabDirectory({ onOpenTab, onRunKeyword }) {
         <h2 className="font-mono text-xs font-semibold uppercase text-[#57534A]">
           01 / Halaman Utama
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {DIRECTORY_PAGES.map((page) => (
             <button
               key={page.id}
@@ -96,7 +96,7 @@ export default function NewTabDirectory({ onOpenTab, onRunKeyword }) {
         <h2 className="font-mono text-xs font-semibold uppercase text-[#57534A]">
           02 / Semua Studi Kasus Proyek ({PROJECTS.length})
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {PROJECTS.map((project) => (
             <button
               key={project.id}
@@ -107,7 +107,6 @@ export default function NewTabDirectory({ onOpenTab, onRunKeyword }) {
               <div className="space-y-1">
                 <p className="font-mono text-[11px] text-[#57534A]">
                   {project.catalogNumber} · {project.primaryCategory}
-                  {project.isNda ? " · [NDA]" : ""}
                 </p>
                 <p className="font-serif text-lg font-semibold text-[#1A1917] leading-snug">
                   {project.shortTitle}

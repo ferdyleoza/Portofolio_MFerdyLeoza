@@ -35,7 +35,7 @@ export const EXPERIENCES = [
   {
     id: "diskominfo-jabar",
     entryNo: "EXP-01",
-    badge: "MAGANG · NDA SAFE",
+    badge: "MAGANG",
     isNda: true,
     role: "Intern (Fullstack Developer, UI/UX Designer & System Analyst)",
     organization: "Bidang Aplikasi Informatika (Aptika), Diskominfo Provinsi Jawa Barat",
@@ -149,7 +149,7 @@ export const SPBE_SYSTEMS = [
     id: "sistem-a",
     code: "SISTEM A",
     name: "Sistem SPBE A",
-    scope: "Usulan Sistem SPBE Perangkat Daerah [NDA / Disamarkan]",
+    scope: "Usulan Sistem SPBE Perangkat Daerah [Disamarkan / NDA]",
     focus:
       "Pemodelan kebutuhan fungsional dan analisis kelayakan estimasi pengembangan berbasis Use Case Point (UCP).",
     uawNote:
@@ -163,7 +163,7 @@ export const SPBE_SYSTEMS = [
     id: "sistem-b",
     code: "SISTEM B",
     name: "Sistem SPBE B",
-    scope: "Usulan Sistem SPBE Perangkat Daerah [NDA / Disamarkan]",
+    scope: "Usulan Sistem SPBE Perangkat Daerah [Disamarkan / NDA]",
     focus:
       "Evaluasi kelayakan arsitektur use case dan perhitungan estimasi pengembangan sistem layanan digital perangkat daerah.",
     uawNote:
@@ -177,7 +177,7 @@ export const SPBE_SYSTEMS = [
     id: "integrasi-sistem-c",
     code: "SISTEM C",
     name: "Integrasi Sistem C",
-    scope: "Usulan Integrasi Lintas Sistem SPBE [NDA / Disamarkan]",
+    scope: "Usulan Integrasi Lintas Sistem SPBE [Disamarkan / NDA]",
     focus:
       "Analisis kelayakan integrasi data dan interoperabilitas antar sistem perangkat daerah menggunakan metode UCP.",
     uawNote:
@@ -193,7 +193,7 @@ export const PROJECTS = [
   {
     id: "aptika-smki",
     slug: "smki-nda",
-    tabTitle: "SMKI [NDA]",
+    tabTitle: "Modul SMKI",
     catalogNumber: "KRY-01",
     url: "ferdy://karya/smki-nda",
     featured: true,
@@ -239,7 +239,7 @@ export const PROJECTS = [
   {
     id: "spbe-ucp",
     slug: "spbe-nda",
-    tabTitle: "SPBE [NDA]",
+    tabTitle: "Analisis SPBE",
     catalogNumber: "KRY-02",
     url: "ferdy://karya/spbe-nda",
     featured: true,
@@ -472,8 +472,8 @@ export const DEFAULT_TABS = [
 export const BOOKMARKS = [
   { label: "Beranda", tabId: "home" },
   { label: "Semua Karya", tabId: "karya" },
-  { label: "SMKI [NDA]", tabId: "project:aptika-smki" },
-  { label: "SPBE [NDA]", tabId: "project:spbe-ucp" },
+  { label: "Modul SMKI", tabId: "project:aptika-smki" },
+  { label: "Analisis SPBE", tabId: "project:spbe-ucp" },
   { label: "LogiTrack", tabId: "project:logitrack" },
   { label: "Nyumbangin", tabId: "project:nyumbangin" },
   { label: "AI Q&A", tabId: "project:ai-qa-agent" },
@@ -485,12 +485,12 @@ export const QUICK_SEARCH_CHIPS = [
   { label: "Next.js", query: "Next.js" },
   { label: "Flutter", query: "Flutter" },
   { label: "UI/UX SMKI", query: "SMKI" },
-  { label: "Pengalaman", query: "Diskominfo" },
+  { label: "Pengalaman", query: "Magang" },
 ];
 
 export const SPEED_DIAL_TILES = [
   { label: "Karya", shortCode: "07", actionType: "tab", tabId: "karya" },
-  { label: "SMKI", shortCode: "NDA", actionType: "tab", tabId: "project:aptika-smki" },
+  { label: "SMKI", shortCode: "UX", actionType: "tab", tabId: "project:aptika-smki" },
   { label: "SPBE", shortCode: "UCP", actionType: "tab", tabId: "project:spbe-ucp" },
   { label: "LogiTrack", shortCode: "FLT", actionType: "tab", tabId: "project:logitrack" },
   { label: "Nyumbangin", shortCode: "NXT", actionType: "tab", tabId: "project:nyumbangin" },

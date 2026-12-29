@@ -58,7 +58,7 @@ export default function PrintCvSheet() {
             </div>
             {exp.isNda && (
               <p className="font-mono text-[9.5px] text-[#57534A]">
-                [NDA / Disamarkan] Detail sistem internal disamarkan sesuai kerahasiaan instansi.
+                Catatan: Detail sistem internal disamarkan sesuai kerahasiaan instansi.
               </p>
             )}
             {exp.phases && (
@@ -93,7 +93,7 @@ export default function PrintCvSheet() {
             <div className="flex justify-between font-sans text-[11px]">
               <strong>
                 {project.title}
-                {project.isNda ? " [NDA / Disamarkan]" : ""}
+                {project.isNda ? " [Disamarkan / NDA]" : ""}
               </strong>
               <span className="font-mono text-[10px]">{project.role}</span>
             </div>

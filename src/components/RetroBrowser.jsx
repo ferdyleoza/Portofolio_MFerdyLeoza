@@ -195,7 +195,7 @@ export default function RetroBrowser() {
             <div className="bg-[#C44D2B]" />
             <div className="bg-[#355E4B]" />
           </div>
-          <div className="px-2.5 sm:px-3 pt-2 flex items-end gap-2">
+          <div className="px-3 sm:px-5 pt-2 flex items-end gap-2">
             {/* Retro mechanical window markers (non-interactive frame detail) */}
             <div
               className="hidden sm:flex items-center gap-1.5 pb-2.5 pr-2 border-r border-[#FAF6EE]/15"
@@ -276,7 +276,7 @@ export default function RetroBrowser() {
           </div>
 
           {/* 2. NAVIGATION & ADDRESS BAR (OMNIBOX) */}
-          <div className="bg-[#ECE5D6] border-t-[1.5px] border-[#1A1917] px-2.5 sm:px-3.5 py-2 flex flex-wrap items-center gap-2">
+          <div className="bg-[#ECE5D6] border-t-[1.5px] border-[#1A1917] px-3 sm:px-5 py-2 flex flex-wrap items-center gap-2">
             {/* History & Home Controls */}
             <div className="flex items-center gap-1.5">
               <button
@@ -379,30 +379,32 @@ export default function RetroBrowser() {
           {/* 3. BOOKMARKS BAR */}
           <nav
             aria-label="Bookmarks Bar"
-            className="bg-[#E4DCCB] border-t border-[#1A1917]/40 px-2.5 sm:px-3.5 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+            className="bg-[#E4DCCB] border-t border-[#1A1917]/40 px-3 sm:px-5 py-1.5 flex items-center gap-2 sm:gap-2.5 w-full"
           >
-            <span className="shrink-0 font-mono text-[10px] font-semibold uppercase text-[#57534A] pr-1.5 border-r border-[#1A1917]/30">
+            <span className="shrink-0 font-mono text-[10px] font-semibold uppercase text-[#57534A] pr-2 border-r border-[#1A1917]/30 select-none">
               Bookmarks
             </span>
-            {BOOKMARKS.map((bm) => {
-              const isCurrent = activeTabId === bm.tabId;
-              return (
-                <button
-                  key={bm.tabId}
-                  type="button"
-                  onClick={() => navigateToTab(bm.tabId)}
-                  aria-current={isCurrent ? "page" : undefined}
-                  suppressHydrationWarning
-                  className={`shrink-0 min-h-[32px] px-2.5 py-1 font-mono text-[11px] border transition-colors whitespace-nowrap ${
-                    isCurrent
-                      ? "bg-[#1A1917] text-[#FAF6EE] border-[#1A1917]"
-                      : "bg-[#FAF6EE] text-[#1A1917] border-[#1A1917]/50 hover:border-[#1A1917] hover:bg-[#FFFFFF]"
-                  }`}
-                >
-                  {bm.label}
-                </button>
-              );
-            })}
+            <div className="flex-1 min-w-0 flex items-center gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-x-visible no-scrollbar">
+              {BOOKMARKS.map((bm) => {
+                const isCurrent = activeTabId === bm.tabId;
+                return (
+                  <button
+                    key={bm.tabId}
+                    type="button"
+                    onClick={() => navigateToTab(bm.tabId)}
+                    aria-current={isCurrent ? "page" : undefined}
+                    suppressHydrationWarning
+                    className={`shrink-0 lg:shrink lg:flex-1 inline-flex items-center justify-center text-center min-h-[34px] px-2.5 py-1 font-mono text-[11px] border transition-colors whitespace-nowrap ${
+                      isCurrent
+                        ? "bg-[#1A1917] text-[#FAF6EE] border-[#1A1917]"
+                        : "bg-[#FAF6EE] text-[#1A1917] border-[#1A1917]/50 hover:border-[#1A1917] hover:bg-[#FFFFFF]"
+                    }`}
+                  >
+                    {bm.label}
+                  </button>
+                );
+              })}
+            </div>
           </nav>
         </header>
 

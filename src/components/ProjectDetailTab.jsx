@@ -17,8 +17,8 @@ function SmkiBeforeAfterSlider() {
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1A1917]/25">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[10px] font-semibold text-[#1A1917]">
-              [NDA / Disamarkan]
+            <span className="px-2 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/60 font-mono text-[10px] font-medium text-[#57534A]">
+              [Disamarkan / NDA]
             </span>
             <p className="font-mono text-[11px] font-semibold uppercase text-[#B34222]">
               WIREFRAME SKEMATIK · DATA DUMMY GENERIK
@@ -33,7 +33,7 @@ function SmkiBeforeAfterSlider() {
         </span>
       </div>
 
-      {/* Interactive Wireframe Split Canvas (Generic Dummy Data Only - NDA Safe) */}
+      {/* Interactive Wireframe Split Canvas (Generic Dummy Data Only) */}
       <div className="relative border-2 border-[#1A1917] bg-[#F4EFE4] overflow-hidden min-h-[300px] sm:min-h-[310px]">
         {/* AFTER Layer (Redesigned Generic Wireframe) */}
         <div className="p-4 sm:p-5 bg-[#FAF6EE] h-full min-h-[300px] sm:min-h-[310px] flex flex-col justify-between">
@@ -269,7 +269,7 @@ function SpbeUcpSwitcher() {
             </h4>
           </div>
           <span className="px-2.5 py-1 bg-[#FAF6EE] border border-[#1A1917] font-mono text-[11px] text-[#1A1917]">
-            Sparx EA · NDA Safe
+            Sparx Enterprise Architect
           </span>
         </div>
 
@@ -313,8 +313,8 @@ export default function ProjectDetailTab({ projectId, onOpenTab }) {
 
   if (!project) {
     return (
-      <div className="px-5 sm:px-8 py-12 max-w-3xl mx-auto">
-        <div className="archive-card p-6 space-y-4">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+        <div className="archive-card p-6 space-y-4 max-w-2xl">
           <p className="font-mono text-xs text-[#B34222]">
             404 / ARSIP TIDAK DITEMUKAN
           </p>
@@ -335,7 +335,7 @@ export default function ProjectDetailTab({ projectId, onOpenTab }) {
   }
 
   return (
-    <article className="px-4 sm:px-8 py-8 sm:py-10 max-w-4xl mx-auto space-y-7">
+    <article className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -352,47 +352,76 @@ export default function ProjectDetailTab({ projectId, onOpenTab }) {
         </span>
       </div>
 
-      {/* Editorial Dossier Header */}
-      <header className="archive-card p-6 sm:p-7 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1A1917]/25">
-          <span className="font-mono text-xs font-semibold text-[#2A4E6C]">
-            {project.context}
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {project.isNda && (
-              <span className="px-2.5 py-0.5 bg-[#1A1917] text-[#FAF6EE] font-mono text-[11px] font-semibold">
-                [NDA / Disamarkan]
-              </span>
-            )}
-            {project.categories.map((cat) => (
-              <span
-                key={cat}
-                className="px-2.5 py-0.5 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[11px] font-semibold uppercase text-[#1A1917]"
-              >
-                {cat}
-              </span>
-            ))}
+      {/* Balanced 2-Column Editorial Dossier Header */}
+      <header className="archive-card p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="lg:col-span-8 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1A1917]/25">
+            <span className="font-mono text-xs font-semibold text-[#2A4E6C]">
+              {project.context}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {project.isNda && (
+                <span className="px-2.5 py-0.5 bg-[#ECE5D6] border border-[#1A1917]/60 font-mono text-[11px] font-medium text-[#57534A]">
+                  [Disamarkan / NDA]
+                </span>
+              )}
+              {project.categories.map((cat) => (
+                <span
+                  key={cat}
+                  className="px-2.5 py-0.5 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[11px] font-semibold uppercase text-[#1A1917]"
+                >
+                  {cat}
+                </span>
+              ))}
+            </div>
           </div>
+
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A1917] leading-tight">
+            {project.title}
+          </h1>
+
+          <p className="font-sans text-[15px] leading-[1.72] text-[#1A1917] max-w-3xl">
+            {project.summary}
+          </p>
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A1917] leading-tight">
-          {project.title}
-        </h1>
-
-        <p className="font-mono text-xs text-[#57534A]">
-          Peran: <strong className="text-[#1A1917]">{project.role}</strong>
-        </p>
-
-        <p className="font-sans text-[15px] leading-[1.72] text-[#1A1917]">
-          {project.summary}
-        </p>
-
-        {project.isNda && (
-          <div className="p-3 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[11px] text-[#1A1917]">
-            Catatan Kerahasiaan: Nama sistem internal, kode modul, dan data
-            instansi disamarkan sesuai ketentuan kerahasiaan magang (NDA).
+        <aside className="lg:col-span-4 lg:border-l lg:border-[#1A1917]/25 lg:pl-7 space-y-4">
+          <div className="space-y-2 pb-3 border-b border-[#1A1917]/20">
+            <p className="font-mono text-[10px] uppercase text-[#57534A]">
+              Peran Penyusun
+            </p>
+            <p className="font-mono text-xs font-semibold text-[#1A1917]">
+              {project.role}
+            </p>
           </div>
-        )}
+
+          {project.isNda && (
+            <div className="p-3 bg-[#ECE5D6] border border-[#1A1917] font-mono text-[11px] leading-relaxed text-[#1A1917]">
+              Catatan Kerahasiaan: Nama sistem internal, kode modul, dan data
+              instansi disamarkan sesuai ketentuan kerahasiaan magang (NDA).
+            </div>
+          )}
+
+          <div className="flex flex-col gap-2">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-mechanical btn-paper w-full"
+            >
+              <GithubMark className="w-4 h-4" />
+              <span>Lihat Profil GitHub</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => onOpenTab("profil")}
+              suppressHydrationWarning
+              className="btn-mechanical btn-ink w-full"
+            >
+              <span>Diskusikan Proyek Ini</span>
+            </button>
+          </div>
+        </aside>
       </header>
 
       {project.specialWidget === "smki-slider" && <SmkiBeforeAfterSlider />}
