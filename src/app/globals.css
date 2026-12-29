@@ -1,81 +1,460 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --desk-bg: #DFD7C8;
+  --desk-dot: #BEB4A0;
+  --paper-bg: #F4EFE4;
+  --paper-grid: rgba(26, 25, 23, 0.035);
+  --surface-card: #FAF6EE;
+  --surface-toolbar: #ECE5D6;
+  --browser-frame: #191816;
+  --browser-bar: #23211E;
+  --browser-tab-inactive: #2F2C28;
+  --ink-primary: #1A1917;
+  --ink-secondary: #57534A;
+  --ink-meta: #827C70;
+  --accent-rust: #C44D2B;
+  --accent-rust-aa: #B34222;
+  --accent-cobalt: #2A4E6C;
+  --accent-pine: #355E4B;
+  --accent-ochre: #B38534;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-desk: var(--desk-bg);
+  --color-paper: var(--paper-bg);
+  --color-card: var(--surface-card);
+  --color-toolbar: var(--surface-toolbar);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-meta: var(--ink-meta);
+  --color-rust: var(--accent-rust);
+  --color-cobalt: var(--accent-cobalt);
+  --color-pine: var(--accent-pine);
+  --color-ochre: var(--accent-ochre);
+  --font-display: var(--font-archivo-black), Impact, "Arial Black", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-
-/* Glassmorphism custom classes */
-.glass-panel {
-  background: rgba(18, 18, 24, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-panel-hover:hover {
-  background: rgba(24, 24, 35, 0.8);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  transform: translateY(-2px);
-}
-
-/* Custom bento cell styles */
-.bento-cell {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.5rem;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #09090b;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
-}
-
-/* Custom animations */
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.2;
-    transform: scale(1);
+@layer base {
+  html {
+    background-color: var(--paper-bg);
+    color: var(--ink-primary);
+    overflow-x: clip;
   }
-  50% {
-    opacity: 0.35;
-    transform: scale(1.05);
+
+  body {
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type="range"]:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  textarea:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 2px;
   }
 }
 
-.animate-pulse-slow {
-  animation: pulse-slow 8s infinite ease-in-out;
+/* Full-screen edge-to-edge Retro Desktop Browser container */
+.retro-browser-window {
+  background-color: var(--paper-bg);
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Paper viewport grid inside browser */
+.viewport-paper {
+  background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Warm terracotta retro duotone poster backdrop with fine technical crosshatch */
+.poster-terracotta {
+  background-color: #C44D2B;
+  background-image:
+    linear-gradient(125deg, rgba(26, 25, 23, 0.22) 0%, rgba(26, 25, 23, 0.04) 48%, rgba(244, 239, 228, 0.14) 100%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(26, 25, 23, 0.06) 0px,
+      rgba(26, 25, 23, 0.06) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    radial-gradient(rgba(26, 25, 23, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 14px 14px, 22px 22px;
+}
+
+/* Subtle charcoal drafting texture for Featured Works dark band */
+.poster-charcoal {
+  background-color: #1A1917;
+  background-image:
+    linear-gradient(to right, rgba(244, 239, 228, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 228, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Archival card with hard offset shadow & mechanical hover */
+.archive-card {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--ink-primary);
+  box-shadow: 3.5px 3.5px 0px var(--ink-primary);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+}
+
+.archive-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5.5px 5.5px 0px var(--ink-primary);
+}
+
+.archive-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--ink-primary);
+}
+
+/* Card elevated on dark charcoal band */
+.archive-card-on-dark {
+  background-color: var(--surface-card);
+  border: 2px solid #FAF6EE;
+  box-shadow: 4px 4px 0px var(--accent-rust);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.archive-card-on-dark:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--accent-rust);
+}
+
+.archive-card-on-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--accent-rust);
+}
+
+/* Mechanical buttons */
+.btn-mechanical {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1.5px solid var(--ink-primary);
+  box-shadow: 2.5px 2.5px 0px var(--ink-primary);
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.btn-mechanical:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 4.5px 4.5px 0px var(--ink-primary);
+}
+
+.btn-mechanical:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--ink-primary);
+}
+
+.btn-mechanical:disabled {
+  opacity: 0.45;
+  box-shadow: 1px 1px 0px var(--ink-primary);
+}
+
+.btn-ink {
+  background-color: var(--ink-primary);
+  color: var(--surface-card);
+}
+
+.btn-ink:hover:not(:disabled) {
+  background-color: var(--accent-cobalt);
+  color: var(--surface-card);
+}
+
+.btn-rust {
+  background-color: var(--accent-rust);
+  color: #FFFFFF;
+}
+
+.btn-rust:hover:not(:disabled) {
+  background-color: var(--accent-rust-aa);
+  color: #FFFFFF;
+}
+
+.btn-paper {
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+}
+
+.btn-paper:hover:not(:disabled) {
+  background-color: var(--surface-toolbar);
+}
+
+/* Speed dial tile inside poster hero */
+.speed-dial-tile {
+  background-color: var(--surface-card);
+  border: 2px solid var(--ink-primary);
+  box-shadow: 3px 3px 0px var(--ink-primary);
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out, background-color 120ms ease-out;
+}
+
+.speed-dial-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--ink-primary);
+  background-color: #FFFFFF;
+}
+
+.speed-dial-tile:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--ink-primary);
+}
+
+/* Compact browser toolbar buttons (still 44px touch-friendly on mobile) */
+.chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0.35rem 0.55rem;
+  border: 1.5px solid var(--ink-primary);
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.72rem;
+  box-shadow: 2px 2px 0px var(--ink-primary);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 100ms ease-out;
+}
+
+@media (max-width: 639px) {
+  .chrome-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+.chrome-btn:hover:not(:disabled) {
+  background-color: #FFFFFF;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--ink-primary);
+}
+
+.chrome-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--ink-primary);
+}
+
+.chrome-btn:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+/* Filter tab buttons */
+.btn-tab {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.75rem;
+  border: 1.5px solid var(--ink-primary);
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+  box-shadow: 2.5px 2.5px 0px var(--ink-primary);
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out, background-color 120ms ease-out;
+}
+
+.btn-tab:hover:not(:disabled) {
+  background-color: var(--surface-toolbar);
+}
+
+.btn-tab:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--ink-primary);
+}
+
+.btn-tab-active {
+  background-color: var(--ink-primary);
+  color: var(--surface-card);
+  box-shadow: 0px 0px 0px var(--ink-primary);
+  transform: translate(2px, 2px);
+}
+
+.btn-tab-active:hover:not(:disabled) {
+  background-color: var(--ink-primary);
+  color: var(--surface-card);
+}
+
+/* Archival form inputs */
+.archival-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--ink-primary);
+  color: var(--ink-primary);
+  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-size: 0.88rem;
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.archival-input::placeholder {
+  color: var(--ink-secondary);
+}
+
+.archival-input:focus {
+  background-color: #FFFFFF;
+  box-shadow: 3px 3px 0px var(--ink-primary);
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+/* Tilted archival stamp */
+.archival-stamp {
+  display: inline-block;
+  transform: rotate(-2.5deg);
+  border: 1.5px solid var(--accent-rust-aa);
+  color: var(--accent-rust-aa);
+  background-color: rgba(250, 246, 238, 0.94);
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  outline: 1px solid var(--accent-rust-aa);
+  outline-offset: -4px;
+}
+
+/* Clean horizontal scrolling without stray mini-scrollbars in tab/bookmarks chrome */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom range input for SMKI Before-After Comparison Slider */
+.comparison-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: var(--surface-toolbar);
+  border: 1.5px solid var(--ink-primary);
+}
+
+.comparison-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--accent-rust);
+  border: 2px solid var(--ink-primary);
+  box-shadow: 2px 2px 0px var(--ink-primary);
+  cursor: ew-resize;
+}
+
+.comparison-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--accent-rust);
+  border: 2px solid var(--ink-primary);
+  border-radius: 0;
+  box-shadow: 2px 2px 0px var(--ink-primary);
+  cursor: ew-resize;
+}
+
+/* Reduced motion support (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .archive-card-interactive:hover,
+  .archive-card-interactive:active,
+  .archive-card-on-dark:hover,
+  .archive-card-on-dark:active,
+  .btn-mechanical:hover,
+  .btn-mechanical:active,
+  .speed-dial-tile:hover,
+  .speed-dial-tile:active {
+    transform: none !important;
+  }
+}
+
+/* Print-only full archival CV without browser chrome */
+.print-only-cv {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #1A1917 !important;
+    font-size: 10pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-cv {
+    display: block !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #1A1917 !important;
+    text-decoration: none !important;
+  }
 }
